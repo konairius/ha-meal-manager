@@ -10,7 +10,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.util import dt as dt_util
 import voluptuous as vol
 
-from .const import CONF_PANTRY, CONF_SHOPPING_LIST, DOMAIN
+from .const import CONF_PACK_SIZES, CONF_PANTRY, CONF_SHOPPING_LIST, DOMAIN
 from .core.planner import MAX_DAYS, MealPlanner, PlannerError
 
 ATTR_MEAL_ID = "meal_id"
@@ -111,7 +111,12 @@ async def _shopping_list(hass: HomeAssistant, call: ServiceCall) -> ServiceRespo
     data = loaded_data(hass)
     assert data is not None  # _planner raised otherwise
     ingredients = planner.shopping_list(draft=call.data[ATTR_DRAFT])
-    shopping = await data.shopping.create(ingredients, data.general.get(CONF_PANTRY, ""), data.language)
+    shopping = await data.shopping.create(
+        ingredients,
+        data.general.get(CONF_PANTRY, ""),
+        data.language,
+        bool(data.general.get(CONF_PACK_SIZES, False)),
+    )
     if shopping is None:
         raise HomeAssistantError(translation_domain=DOMAIN, translation_key="shopping_failed")
     items = [i.display() for i in shopping]

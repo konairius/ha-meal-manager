@@ -30,6 +30,7 @@
           "shopping_list": "Shopping list",
           "language": "Language of recipes and shopping list",
           "pantry": "Always in stock",
+          "pack_sizes": "Round up to pack sizes",
           "default_days": "Days per plan",
           "avoid_recent": "Avoid recently cooked dishes",
           "show_panel": "Show Meal plan in the sidebar",
@@ -42,7 +43,8 @@
           "shopping_list": "To-do list that receives the ingredients.",
           "avoid_recent": "Number of most recently cooked dishes to avoid in new plans.",
           "season": "Central Europe. Only in season: the model must use fresh produce that is in season now (e.g. no asparagus in October). Prefer: it should.",
-          "pantry": "Told to the model, which leaves these out of the shopping list."
+          "pantry": "Told to the model, which leaves these out of the shopping list.",
+          "pack_sizes": "Off: the list shows the total amounts in g, ml or pieces. On: the model rounds up to packs as they are sold, e.g. 'Coconut milk: 2 cans of 400 ml'."
         }
       },
       "defaults": {

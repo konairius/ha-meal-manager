@@ -179,14 +179,14 @@ class AiTaskShoppingList:
         self._ai = ai
 
     async def create(
-        self, ingredients: list[Ingredient], pantry: str, language: str
+        self, ingredients: list[Ingredient], pantry: str, language: str, pack_sizes: bool = False
     ) -> list[ShoppingItem] | None:
         if not ingredients:
             return []
-        instructions = build_shopping_instructions(ingredients, pantry, language)
+        instructions = build_shopping_instructions(ingredients, pantry, language, pack_sizes)
         return await self._ai.ask(
             "Meal Manager shopping list",
             instructions,
             SHOPPING_STRUCTURE,
-            lambda data: parse_shopping_list(data, ingredients),
+            lambda data: parse_shopping_list(data, ingredients, language, pack_sizes),
         )

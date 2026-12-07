@@ -21,6 +21,7 @@ from .const import (
     CONF_AVOID_RECENT,
     CONF_DEFAULT_DAYS,
     CONF_LANGUAGE,
+    CONF_PACK_SIZES,
     CONF_PANTRY,
     CONF_PREFERENCES,
     CONF_SEASON,
@@ -204,6 +205,7 @@ class MealManagerOptionsFlow(OptionsFlow):
                 vol.Optional(CONF_PANTRY, description=suggested(CONF_PANTRY)): (
                     selector.TextSelector(selector.TextSelectorConfig(multiline=True))
                 ),
+                vol.Required(CONF_PACK_SIZES, default=current[CONF_PACK_SIZES]): bool,
                 vol.Required(CONF_DEFAULT_DAYS, default=current[CONF_DEFAULT_DAYS]): (
                     selector.NumberSelector(
                         selector.NumberSelectorConfig(min=1, max=31, mode=selector.NumberSelectorMode.BOX)
