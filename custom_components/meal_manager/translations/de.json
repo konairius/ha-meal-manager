@@ -30,6 +30,7 @@
           "shopping_list": "Einkaufsliste",
           "language": "Sprache von Rezepten und Einkaufsliste",
           "pantry": "Immer vorrätig",
+          "pack_sizes": "Auf Packungsgrößen runden",
           "default_days": "Tage pro Plan",
           "avoid_recent": "Zuletzt gekochte Gerichte vermeiden",
           "show_panel": "Essensplan in der Seitenleiste anzeigen",
@@ -42,7 +43,8 @@
           "shopping_list": "To-do-Liste, die die Zutaten erhält.",
           "avoid_recent": "Anzahl der zuletzt gekochten Gerichte, die in neuen Plänen vermieden werden.",
           "season": "Mitteleuropa. Nur saisonal: das Modell darf nur frische Zutaten verwenden, die gerade Saison haben (z. B. kein Spargel im Oktober). Bevorzugen: es soll.",
-          "pantry": "Wird dem Modell mitgegeben, das diese Dinge nicht auf die Einkaufsliste setzt."
+          "pantry": "Wird dem Modell mitgegeben, das diese Dinge nicht auf die Einkaufsliste setzt.",
+          "pack_sizes": "Aus: die Liste nennt die Gesamtmengen in g, ml oder Stück. An: das Modell rundet auf handelsübliche Packungen auf, z. B. „Kokosmilch: 2 Dosen à 400 ml“."
         }
       },
       "defaults": {

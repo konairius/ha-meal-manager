@@ -171,6 +171,7 @@ async def test_shopping_list_to_todo(hass: HomeAssistant, model: FakeAiTask) -> 
     assert any(i.startswith("Zwiebel: ") for i in response["items"])
     prompt = model.calls[-1]["instructions"]
     assert "Write it in German" in prompt and "Salz" in prompt  # language and pantry
+    assert "Do not round to package sizes" in prompt  # pack sizes are off by default
 
     again = await hass.services.async_call(
         DOMAIN, "add_to_shopping_list", {}, blocking=True, return_response=True
@@ -337,3 +338,11 @@ async def test_options_flow_one_meal_per_day(hass: HomeAssistant) -> None:
         DOMAIN, "generate_plan", {"days": 1}, blocking=True, return_response=True
     )
     assert response["meals"] == 2
+
+
+async def test_shopping_list_with_pack_sizes(hass: HomeAssistant, model: FakeAiTask) -> None:
+    await setup(hass, **{OPT_GENERAL: {**default_options()[OPT_GENERAL], "pack_sizes": True}})
+    await hass.services.async_call(DOMAIN, "generate_plan", {"days": 1}, blocking=True)
+    await hass.services.async_call(DOMAIN, "accept_plan", {}, blocking=True)
+    await hass.services.async_call(DOMAIN, "add_to_shopping_list", {}, blocking=True, return_response=True)
+    assert "package size, and round up" in model.calls[-1]["instructions"]

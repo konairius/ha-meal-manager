@@ -92,13 +92,15 @@ answer, generation fails with the `meal_manager_generation_failed` event and an 
 *Add to shopping list* (or `meal_manager.add_to_shopping_list`) sends the summed ingredients of all
 uncooked meals to the model, which writes the shopping list:
 
-- products as they are sold, with package sizes, rounded up (`Kokosmilch: 2 Dosen à 400 ml`,
-  `Eier: 1 Packung (10 Stück)`, `Kartoffeln: 1,5 kg`), with the same product from different recipes
-  merged;
+- the same product from different recipes merged, with its total amount in g, ml or pieces
+  (`Kokosmilch: 480 ml`, `Zwiebeln: 3 Stück`);
+- optionally rounded up to products as they are sold (*General → Round up to pack sizes*, off by
+  default): `Kokosmilch: 2 Dosen à 400 ml`, `Eier: 1 Packung (10 Stück)`;
 - in the language chosen under *General* (German by default);
 - without what is always in stock (*General → Always in stock*, free text sent to the model).
 
-The answer must be one `product | amount` line per product, with no product twice and no more products
+The answer must be one `product | amount` line per product (without pack sizes the amount must be a
+number and `g`, `ml` or the word for pieces), with no product twice and no more products
 than ingredients; otherwise it is asked for again with the reason. Running it again replaces the open
 items it added before, so nothing is duplicated; items you added yourself or already ticked off stay.
 
